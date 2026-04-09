@@ -1,0 +1,26 @@
+# DPO 基线配置
+
+model:
+  name_or_path: Qwen/Qwen3-14B-Instruct
+  dtype: bfloat16
+  lora:
+    enabled: true
+    r: 32
+    alpha: 64
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    dropout: 0.05
+
+algorithm:
+  name: dpo
+  beta: 0.1
+
+training:
+  num_epochs: 3
+  micro_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 5e-6
+  warmup_ratio: 0.1
+
+data:
+  train_path: data/dpo/preference_pairs.jsonl
+  eval_path: data/scenarios/eval.jsonl

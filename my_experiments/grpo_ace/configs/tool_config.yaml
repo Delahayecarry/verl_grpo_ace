@@ -1,0 +1,41 @@
+# 工具定义配置
+
+tools:
+  - name: query_entity
+    description: "查询IFC构件的属性、几何和拓扑关系"
+    parameters:
+      id:
+        type: string
+        description: "构件ID（如 slab_2847, pipe_5923）"
+
+  - name: modify_property
+    description: "修改IFC构件的某个属性值"
+    parameters:
+      id:
+        type: string
+        description: "构件ID"
+      property:
+        type: string
+        description: "属性名称（如 elevation, thickness, material）"
+      value:
+        type: number
+        description: "新的属性值"
+
+  - name: check_collision
+    description: "检测指定构件之间是否存在碰撞"
+    parameters:
+      ids:
+        type: array
+        items:
+          type: string
+        description: "要检测的构件ID列表"
+
+  - name: query_specification
+    description: "检索工程规范条文（如GB50204、GB50108等）"
+    parameters:
+      standard_id:
+        type: string
+        description: "规范编号"
+      keyword:
+        type: string
+        description: "检索关键词"

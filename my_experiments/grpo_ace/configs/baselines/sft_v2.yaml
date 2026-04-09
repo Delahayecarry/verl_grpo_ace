@@ -1,0 +1,23 @@
+# SFT 基线配置（V2蒸馏数据）
+
+model:
+  name_or_path: Qwen/Qwen3-14B-Instruct
+  dtype: bfloat16
+  lora:
+    enabled: true
+    r: 32
+    alpha: 64
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    dropout: 0.05
+
+training:
+  num_epochs: 3
+  micro_batch_size: 2
+  gradient_accumulation_steps: 2
+  learning_rate: 2e-5
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+
+data:
+  train_path: data/sft/distilled_traces_v2.jsonl
+  eval_path: data/scenarios/eval.jsonl

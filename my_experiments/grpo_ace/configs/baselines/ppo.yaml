@@ -1,0 +1,43 @@
+# PPO 基线配置
+
+model:
+  name_or_path: Qwen/Qwen3-14B-Instruct
+  dtype: bfloat16
+  lora:
+    enabled: true
+    r: 32
+    alpha: 64
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    dropout: 0.05
+
+rollout:
+  engine: vllm
+  tensor_parallel_size: 1
+  agent:
+    agent_loop_class: verl.experimental.agent_loop.ToolAgentLoop
+    tool_config_path: configs/tool_config.yaml
+    max_user_turns: 8
+
+algorithm:
+  name: ppo
+  clip_range: 0.2
+  kl_coeff: 0.02
+  gamma: 0.99
+  lam: 0.95
+
+critic:
+  model: Qwen/Qwen3-14B-Instruct  # Critic网络共享base
+  lora:
+    enabled: true
+    r: 16
+
+training:
+  num_epochs: 3
+  micro_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 5e-5
+  warmup_ratio: 0.1
+
+data:
+  train_path: data/scenarios/train.jsonl
+  eval_path: data/scenarios/eval.jsonl
